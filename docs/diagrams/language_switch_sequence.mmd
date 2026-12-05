@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor V as Visitor
+    participant B as Language button
+    participant M as main.js
+    participant T as i18n.js (TRANSLATIONS)
+    participant D as DOM
+    participant S as localStorage
+
+    V->>B: click "KZ"
+    B->>M: click event (delegation on document)
+    M->>T: read TRANSLATIONS["kk"]
+    T-->>M: dictionary
+    M->>D: replace text of [data-i18n] elements
+    M->>D: set aria-label via [data-i18n-attr]
+    M->>D: set html lang, title, meta description
+    M->>D: mark active button (aria-pressed)
+    M->>S: setItem("lang", "kk") inside try/catch
+    D-->>V: page shown in Kazakh

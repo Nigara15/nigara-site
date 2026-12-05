@@ -1,0 +1,30 @@
+flowchart LR
+    V(["Visitor"])
+    A(["Author / site owner"])
+
+    subgraph SITE["Personal website"]
+        UC1(["View home and introduction"])
+        UC2(["Read education and exams"])
+        UC3(["Browse subjects"])
+        UC4(["View projects"])
+        UC5(["Read hobbies and plans"])
+        UC6(["Switch language KZ / RU / EN"])
+        UC7(["Navigate with menu"])
+        UC8(["Open GitHub profile"])
+        UC9(["Send e-mail"])
+        UC10(["Remember language"])
+    end
+
+    V --- UC1
+    V --- UC2
+    V --- UC3
+    V --- UC4
+    V --- UC5
+    V --- UC6
+    V --- UC7
+    V --- UC8
+    V --- UC9
+    UC6 -. include .-> UC10
+
+    A --- UC11(["Edit translations in i18n.js"])
+    A --- UC12(["Publish files to InfinityFree"])

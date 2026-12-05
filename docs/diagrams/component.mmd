@@ -1,0 +1,33 @@
+flowchart TB
+    subgraph HOST["InfinityFree hosting (htdocs, HTTPS)"]
+        F1["index.html"]
+        F2["css/style.css"]
+        F3["js/i18n.js"]
+        F4["js/main.js"]
+    end
+
+    subgraph BROWSER["Visitor's browser"]
+        DOM["DOM (markup with data-i18n keys)"]
+        STYLE["CSS rendering"]
+        DICT["window.TRANSLATIONS (kk, ru, en)"]
+        subgraph MAIN["main.js modules"]
+            LANG["Language switcher"]
+            MENU["Mobile menu"]
+            SPY["Scroll spy"]
+            REVEAL["Reveal on scroll"]
+        end
+        LS[("localStorage: lang")]
+    end
+
+    F1 --> DOM
+    F2 --> STYLE
+    F3 --> DICT
+    F4 --> MAIN
+
+    LANG -->|reads| DICT
+    LANG -->|updates text, lang, title, meta| DOM
+    LANG <-->|save / load| LS
+    MENU -->|toggles is-open, aria-expanded| DOM
+    SPY -->|sets active link| DOM
+    REVEAL -->|adds visible class| DOM
+    STYLE --> DOM
